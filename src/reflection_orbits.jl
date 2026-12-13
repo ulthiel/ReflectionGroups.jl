@@ -226,6 +226,16 @@ function _imprimitive_reference_generator_indices(
     else
       return split_transposition_orbit ? [2, 1, 3] : [2, 1]
     end
+  elseif model == :unitary
+    # Generators of `monoGens m p n`: the transpositions (positions 1, …, n-1), then the
+    # twisted transposition `s'` if `p ≠ 1`, then `diag(ζ^p, 1, …, 1)` if `p ≠ m`.
+    if m == p
+      return split_transposition_orbit ? [2, 1] : [1]
+    elseif p == 1
+      return [n, 1]
+    else
+      return split_transposition_orbit ? [n + 1, n, 1] : [n + 1, n]
+    end
   elseif model == :Magma
     if m == p
       return split_transposition_orbit ? [n, 1] : [1]
@@ -375,6 +385,9 @@ function _marked_generator_index(
     indices = _imprimitive_reference_generator_indices(type, models[component])
     indices === nothing && return nothing
     return offset + indices[local_orbit_index(orbit_type)]
+  elseif models[component] == :unitary
+    marking = get_attribute(component_groups[component], :unitary_orbit_marking)
+    return offset + marking[local_orbit_index(orbit_type)][1]
   elseif models[component] == :CHEVIE
     # Exceptional type-level words are defined in the CHEVIE marking.
     return offset + first(representative_word(orbit_type))
@@ -399,8 +412,13 @@ function _model_reference_power(
   models = complex_reflection_group_model(W)
   models isa AbstractVector || return nothing
   model = models[component]
-  model in (:CHEVIE, :LT, :Magma) || return nothing
+  model in (:CHEVIE, :LT, :Magma, :unitary) || return nothing
   type isa Tuple && return 1
+  if model == :unitary
+    component_groups = components(W)
+    marking = get_attribute(component_groups[component], :unitary_orbit_marking)
+    return marking[local_orbit_index(orbit_type)][2]
+  end
   return get(
     _exceptional_model_orbit_reference_powers,
     (model, type, local_orbit_index(orbit_type)),

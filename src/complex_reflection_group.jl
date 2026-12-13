@@ -211,8 +211,9 @@ end
                              fixed_space_dimension=0, field_presentation=:native)
 
 Construct an exact matrix representative of a known complex reflection group
-type. The available named models are `:CHEVIE`, `:LT`, and `:Magma`;
-`:default` chooses a supported model componentwise. The nontrivial components
+type. The available named models are `:unitary`, `:CHEVIE`, `:LT`, and
+`:Magma`; `:default` is `:unitary`, the generators of the Lean formalization
+(see [`complex_reflection_group_unitary`](@ref)). The nontrivial components
 are put into a common exact coefficient field and their original presentation
 fields and embeddings are retained. A fixed summand is represented by an
 identity block preceding the nontrivial component blocks.
@@ -246,7 +247,7 @@ function complex_reflection_group(
     model = :LT
     field_presentation = :absolute
   end
-  @req model in (:default, :CHEVIE, :LT, :Magma) "Specified model not found"
+  @req model in (:default, :unitary, :CHEVIE, :LT, :Magma) "Specified model not found"
 
   # this will be the list of matrix groups corresponding to the components of G
   component_groups = MatGroup[]
@@ -258,23 +259,12 @@ function complex_reflection_group(
 
     t = C.type[1]
 
-    # Get default model for C
-    if model == :default
-      if isa(t,Int)
-        Cmodel = :Magma
-      else
-        (m,p,n) = t
-        if m == 1 && p == 1
-          Cmodel = :CHEVIE
-        else
-          Cmodel = :Magma
-        end
-      end
-    else
-      Cmodel = model
-    end
+    # The default model is the unitary model of the Lean formalization.
+    Cmodel = model == :default ? :unitary : model
 
-    if Cmodel == :LT
+    if Cmodel == :unitary
+      matgrp = complex_reflection_group_unitary(t)
+    elseif Cmodel == :LT
       matgrp = complex_reflection_group_LT(t)
     elseif Cmodel == :Magma
       matgrp = complex_reflection_group_Magma(t)
@@ -289,12 +279,15 @@ function complex_reflection_group(
     set_attribute!(matgrp, :complex_reflection_group_model, [Cmodel])
     set_attribute!(matgrp, :reflection_hyperplane_orbit_marking_is_known, true)
     set_attribute!(matgrp, :is_irreducible, true)
-    if Cmodel == :LT
+    if Cmodel in (:LT, :unitary)
       set_attribute!(
         matgrp,
         :invariant_hermitian_form,
         identity_matrix(base_ring(matgrp), degree(matgrp)),
       )
+    end
+    if Cmodel == :unitary
+      set_attribute!(matgrp, :unitary_orbit_marking, _unitary_orbit_marking(matgrp, C))
     end
 
     # add to list

@@ -1,11 +1,17 @@
-# [Symplectic reflection groups](@id srg-manual)
+```@meta
+CurrentModule = ReflectionGroups
+DocTestSetup = quote
+  using ReflectionGroups, Oscar
+end
+```
 
-!!! note "Preliminary support"
-    General symplectic reflection groups, their classification, and their reflection
-    data are not yet implemented in this component. The currently available
-    construction is the cotangent doubling of a known complex reflection group,
-    documented below. It is one family of symplectic reflection groups, not a
-    constructor for all of them.
+# [Cotangent doubling](@id srg-manual)
+
+!!! note "Scope of this page"
+    This page documents the cotangent doubling `W ⊂ GL(V ⊕ V*)` of a known complex
+    reflection group. The irreducible symplectic reflection groups that come from
+    quaternionic reflection groups are constructed in
+    [Quaternionic reflection groups](@ref qrg-manual).
 
 ## Symplectic spaces and reflections
 
@@ -59,7 +65,7 @@ symplectic reflection group:
 ```jldoctest
 julia> W = complex_reflection_group(4, :CHEVIE);
 
-julia> G = symplectic_reflection_group(W);
+julia> G = cotangent_doubling(W);
 
 julia> (degree(G), order(G), is_symplectic_reflection_group(G))
 (4, 24, true)
@@ -75,10 +81,10 @@ julia> A * Omega * transpose(A) == Omega
 true
 ```
 
-[`symplectic_doubling`](@ref) constructs the cotangent representation of a finite
-matrix group. [`symplectic_reflection_group`](@ref) applies it to a known complex
-reflection group and marks the result as a symplectic reflection group. No recognition
-of arbitrary symplectic matrix groups is performed.
+[`cotangent_doubling`](@ref) constructs the cotangent representation of a finite
+matrix group. If the group is a known complex reflection group, the result is marked
+as a symplectic reflection group. No recognition of arbitrary symplectic matrix groups
+is performed.
 
 ### Source data and the two summands
 
@@ -90,15 +96,15 @@ reflection group type of the doubled representation:
 ```jldoctest
 julia> W = complex_reflection_group(4, :CHEVIE);
 
-julia> G = symplectic_reflection_group(W);
+julia> G = cotangent_doubling(W);
 
-julia> symplectic_doubling_source(G) === W
+julia> cotangent_doubling_source(G) === W
 true
 
-julia> symplectic_doubling_source_type(G) == complex_reflection_group_type(W)
+julia> cotangent_doubling_source_type(G) == complex_reflection_group_type(W)
 true
 
-julia> primal, dual = symplectic_doubling_block_embeddings(G);
+julia> primal, dual = cotangent_doubling_block_embeddings(G);
 
 julia> (size(primal), size(dual))
 ((2, 4), (2, 4))
@@ -113,7 +119,7 @@ line doubles to the trivial group on a symplectic plane, still with no generator
 ```jldoctest
 julia> Z = complex_reflection_group(complex_reflection_group_type(1, 1, 1));
 
-julia> G = symplectic_reflection_group(Z);
+julia> G = cotangent_doubling(Z);
 
 julia> (degree(G), order(G), isempty(gens(G)))
 (2, 1, true)
@@ -122,12 +128,11 @@ julia> (degree(G), order(G), isempty(gens(G)))
 ## API reference
 
 ```@docs
-symplectic_doubling(::MatGroup{T}) where {T <: QQAlgFieldElem}
-symplectic_reflection_group
+cotangent_doubling(::MatGroup{T}) where {T <: QQAlgFieldElem}
 is_symplectic_reflection_group
 symplectic_form
-symplectic_doubling_source
-symplectic_doubling_source_type
-symplectic_doubling_source_model
-symplectic_doubling_block_embeddings
+cotangent_doubling_source
+cotangent_doubling_source_type
+cotangent_doubling_source_model
+cotangent_doubling_block_embeddings
 ```

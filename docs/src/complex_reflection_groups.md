@@ -1,3 +1,10 @@
+```@meta
+CurrentModule = ReflectionGroups
+DocTestSetup = quote
+  using ReflectionGroups, Oscar
+end
+```
+
 # [Complex reflection groups](@id crg-manual)
 
 Throughout this chapter, $V$ is a finite-dimensional complex vector space. A reflection
@@ -408,7 +415,9 @@ queries do not require recognizing the group from its matrices. A **model** spec
 the basis, generators, and presentation field, and may also supply an invariant
 Hermitian form. Changing the model does not change the conjugacy type.
 
-The named models are `:LT`, `:CHEVIE`, and `:Magma`. The Lehrer--Taylor models
+The named models are `:unitary`, `:LT`, `:CHEVIE`, and `:Magma`. The default is
+`:unitary`: the generators of the Lean formalization, described in
+[Models and sources](@ref models). The Lehrer--Taylor models
 [LT09](@cite) emphasize standard-unitary matrices and explicit algebraic numbers;
 they are described in [Lehrer--Taylor standard-unitary models](@ref crg-lt-models).
 CHEVIE [Mic15](@cite) includes the arithmetic models of Marin and Michel
@@ -418,8 +427,7 @@ need not equal it. The Magma matrices generally do not preserve the standard
 Hermitian form; this is a different objective from the LT models. See the
 [Magma handbook, "Construction of Finite Complex Reflection Groups"](https://magma.maths.usyd.edu.au/magma/handbook/text/1229),
 entries `ShephardTodd` and `ComplexRootMatrices`, for its arithmetic construction
-and invariant Hermitian forms. For a nontrivial component, the default is
-`:Magma`, except for the symmetric reflection representations, where it is `:CHEVIE`.
+and invariant Hermitian forms.
 
 For $G_4$, compare the Lehrer--Taylor and CHEVIE models:
 
@@ -1158,6 +1166,7 @@ rank(::ComplexReflectionGroupType)
 complex_reflection_group_type
 is_equivalent
 complex_reflection_group
+complex_reflection_group_unitary
 complex_reflection_group_model
 components(::MatGroup)
 complex_reflection_group_component_embeddings

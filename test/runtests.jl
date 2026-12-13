@@ -1,3 +1,8 @@
+using ReflectionGroups
+using Oscar
+using Oscar: Hecke
+using Test
+
 # Tests the type catalogue, concrete models, and reflection geometry.
 @testset "Complex reflection groups" begin
 
@@ -197,17 +202,17 @@
             @test isempty(components(WD))
             @test fixed_space_dimension_from_generators(WD) == n
 
-            doubled_group = symplectic_reflection_group(W)
+            doubled_group = cotangent_doubling(W)
             @test degree(doubled_group) == 2*n
             @test isempty(gens(doubled_group))
             @test order(doubled_group) == 1
-            @test symplectic_doubling_source(doubled_group) === W
-            @test symplectic_doubling_source_type(doubled_group) == T
-            @test symplectic_doubling_source_model(doubled_group) == Symbol[]
+            @test cotangent_doubling_source(doubled_group) === W
+            @test cotangent_doubling_source_type(doubled_group) == T
+            @test cotangent_doubling_source_model(doubled_group) == Symbol[]
             @test complex_reflection_group_type(doubled_group) === nothing
             @test is_symplectic_reflection_group(doubled_group)
             primal_embedding, dual_embedding =
-                symplectic_doubling_block_embeddings(doubled_group)
+                cotangent_doubling_block_embeddings(doubled_group)
             @test size(primal_embedding) == (n, 2*n)
             @test size(dual_embedding) == (n, 2*n)
             @test size(gram_matrix(symplectic_form(doubled_group))) ==
@@ -724,14 +729,14 @@
 
     @testset "Symplectic doubling" begin
         W = complex_reflection_group(4, :LT)
-        doubled_group = symplectic_reflection_group(W)
+        doubled_group = cotangent_doubling(W)
         K = base_ring(W)
         n = degree(W)
 
-        @test symplectic_doubling_source(doubled_group) === W
-        @test symplectic_doubling_source_type(doubled_group) ==
+        @test cotangent_doubling_source(doubled_group) === W
+        @test cotangent_doubling_source_type(doubled_group) ==
               complex_reflection_group_type(W)
-        @test symplectic_doubling_source_model(doubled_group) ==
+        @test cotangent_doubling_source_model(doubled_group) ==
               complex_reflection_group_model(W)
         @test complex_reflection_group_type(doubled_group) === nothing
         @test is_symplectic_reflection_group(doubled_group)
@@ -740,7 +745,7 @@
         @test order(doubled_group) == order(W)
 
         primal_embedding, dual_embedding =
-            symplectic_doubling_block_embeddings(doubled_group)
+            cotangent_doubling_block_embeddings(doubled_group)
         omega = gram_matrix(symplectic_form(doubled_group))
         identity_block = identity_matrix(K, n)
         zero_block = zero_matrix(K, n, n)
@@ -885,3 +890,6 @@
     end
 
 end
+
+include("unitary_models.jl")
+include("cohen_models.jl")

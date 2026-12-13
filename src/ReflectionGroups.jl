@@ -1,10 +1,41 @@
+module ReflectionGroups
+
+using Oscar
+using Oscar: AbstractAlgebra, Hecke
+
+# Functions of OSCAR that this package extends by new methods
+import Oscar:
+  base_ring,
+  base_space,
+  center,
+  complex_conjugation,
+  components,
+  coroot,
+  coxeter_number,
+  degree,
+  degrees,
+  direct_product,
+  elements,
+  exponents,
+  hyperplane,
+  is_equivalent,
+  is_irreducible,
+  is_primitive,
+  is_rational,
+  is_real,
+  is_root_of_unity,
+  is_trivial,
+  matrix,
+  order,
+  parent,
+  rank,
+  representative,
+  root,
+  scalar_product
 
 # A union type for all algebraic extensions of the field of rational numbers
 const QQAlgField = Union{NumField, QQField, QQBarField, QQAbField}
 const QQAlgFieldElem = Union{NumFieldElem, QQFieldElem, QQBarFieldElem, QQAbFieldElem}
-
-# Imports (for stuff from experimental)
-import Oscar.LieAlgebras: coroot #no conflict, just same function name
 
 # Project files
 include("dual_vector_space.jl")
@@ -20,9 +51,11 @@ include("complex_reflection_group.jl")
 include("complex_reflection_group_LT.jl")
 include("complex_reflection_group_Magma.jl")
 include("complex_reflection_group_CHEVIE.jl")
+include("unitary_models.jl")
+include("cohen_models.jl")
 include("reflection_orbits.jl")
 
-include("symplectic_reflection_group.jl")
+include("cotangent_doubling.jl")
 
 # Exports
 export ComplexReflection
@@ -43,6 +76,12 @@ export complex_reflection_group_dual_source
 export complex_reflection_group_dual_source_model
 export complex_reflection_group_model
 export complex_reflection_group_type
+export complex_reflection_group_unitary
+export QuaternionicReflectionGroupType
+export quaternionic_reflection_group
+export quaternionic_reflection_group_type
+export quaternionic_reflection_group_model
+export quaternionic_structure_matrix
 export complex_reflections
 export component_index
 export components
@@ -96,13 +135,12 @@ export representative_word
 export root_line
 export root_line_inclusion
 export set_reflection_hyperplane_orbit_marking!
-export symplectic_doubling
-export symplectic_doubling_block_embeddings
-export symplectic_doubling_source
-export symplectic_doubling_source_model
-export symplectic_doubling_source_type
+export cotangent_doubling
+export cotangent_doubling_block_embeddings
+export cotangent_doubling_source
+export cotangent_doubling_source_model
+export cotangent_doubling_source_type
 export symplectic_form
-export symplectic_reflection_group
 export unitary_reflection
 
 # Aliases
@@ -110,3 +148,5 @@ export unitary_reflection
 @alias n_hyperplanes number_of_hyperplanes
 @alias n_reflections number_of_reflections
 @alias n_reflection_classes number_of_reflection_classes
+
+end # module
