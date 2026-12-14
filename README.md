@@ -9,6 +9,18 @@ reflection groups (Cohen [Coh80]), on top of [OSCAR](https://www.oscar-system.or
 For the default models, a Lean proof says that the matrices generate a group of the
 given type.
 
+## Installation
+
+The package is not registered. Add it from GitHub in Julia 1.10 or later:
+
+```julia
+julia> using Pkg
+
+julia> Pkg.add(url="https://github.com/ulthiel/ReflectionGroups.jl")
+```
+
+This also installs OSCAR, if it is not yet installed in the active environment.
+
 ## Example
 
 ```julia
@@ -69,14 +81,13 @@ version when you use them.
 
 ## Reference
 
-The manual is in `docs/`; build it with
+The [manual](https://ulthiel.github.io/ReflectionGroups.jl/dev/) contains the dictionary
+between the package names and the Lean names, a table of all models with their sources,
+and the API reference. To build it locally, run
 
 ```bash
 julia --project=docs --startup-file=no docs/make.jl
 ```
-
-It contains the dictionary between the package names and the Lean names, a table of all
-models with their sources, and the API reference.
 
 ## Authors and use of AI
 

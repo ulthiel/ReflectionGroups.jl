@@ -11,7 +11,7 @@ makedocs(;
   modules=[ReflectionGroups],
   format=Documenter.HTML(; prettyurls=get(ENV, "CI", "false") == "true"),
   plugins=[bib],
-  remotes=nothing,
+  repo=Remotes.GitHub("ulthiel", "ReflectionGroups.jl"),
   checkdocs=:none,
   warnonly=[:missing_docs, :cross_references],
   pages=[
@@ -22,4 +22,10 @@ makedocs(;
     "Cotangent doubling" => "cotangent_doubling.md",
     "References" => "references.md",
   ],
+)
+
+deploydocs(;
+  repo="github.com/ulthiel/ReflectionGroups.jl.git",
+  devbranch="master",
+  push_preview=false,
 )
