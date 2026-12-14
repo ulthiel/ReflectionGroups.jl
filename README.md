@@ -1,6 +1,6 @@
 # ReflectionGroups.jl
 
-[![](https://img.shields.io/badge/docs-dev-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/dev/)
+[![](https://img.shields.io/badge/docs-stable-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/stable/) [![](https://img.shields.io/badge/docs-dev-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/dev/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25187584-blue.svg)](https://doi.org/10.5281/zenodo.25187584)
 
 ReflectionGroups.jl is a [Julia](https://julialang.org/) package for finite reflection
 groups, built on the computer algebra system [OSCAR](https://www.oscar-system.org/).
@@ -81,8 +81,9 @@ Shephard–Todd order formulas).
 
 The label `:unitary` promises only that the generators are unitary for the standard
 Hermitian form, and for symplectic reflection groups that they commute with the
-quaternionic structure `J(x, y) = (-ȳ, x̄)` and hence preserve the symplectic form. The matrices may change between versions; cite the package
-version when you use them.
+quaternionic structure `J(x, y) = (-ȳ, x̄)` and hence preserve the symplectic form. The
+matrices may change between versions; cite the package version when you use them (see
+section Citing below).
 
 ## Limits
 
@@ -96,13 +97,36 @@ version when you use them.
 
 ## Reference
 
-The [manual](https://ulthiel.github.io/ReflectionGroups.jl/dev/) contains the dictionary
+The [manual](https://ulthiel.github.io/ReflectionGroups.jl/stable/) contains the dictionary
 between the package names and the Lean names, a table of all models with their sources,
 and the API reference. To build it locally, run
 
 ```bash
 julia --project=docs --startup-file=no docs/make.jl
 ```
+
+## Citing
+
+Please cite the package by its DOI
+[10.5281/zenodo.25187584](https://doi.org/10.5281/zenodo.25187584), together with the
+version you used:
+
+```bibtex
+@software{thiel2026reflectiongroups,
+  title = {{ReflectionGroups.jl}},
+  author = {Thiel, Ulrich},
+  year = {2026},
+  version = {0.1.1},
+  doi = {10.5281/zenodo.25187584},
+  url = {https://github.com/ulthiel/ReflectionGroups.jl},
+  note = {Julia package}
+}
+```
+
+## License
+
+ReflectionGroups.jl is free software under the GNU General Public License, version 3 or
+later; see [LICENSE](https://github.com/ulthiel/ReflectionGroups.jl/blob/master/LICENSE).
 
 ## Authors and use of AI
 

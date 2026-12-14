@@ -25,7 +25,8 @@ properties are proved and which are only computed.
 `:unitary` is the default. The label promises only that the generators are unitary for the
 standard Hermitian form and, for the symplectic reflection groups, that they commute with the
 quaternionic structure. Beyond that the matrices are not specified and may change between
-versions of the package; cite the version you used.
+versions of the package; cite the version you used, with the DOI
+[10.5281/zenodo.25187584](https://doi.org/10.5281/zenodo.25187584).
 
 About the `:LT` models: for $G_4, \dots, G_{23}$ the matrices follow the presentations in
 [LT09](@cite). For $G_{24}, \dots, G_{37}$ the reflections are those of the line systems of

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "ReflectionGroups.jl"
+type: software
+authors:
+  - family-names: Thiel
+    given-names: Ulrich
+version: 0.1.1
+doi: 10.5281/zenodo.25187584
+url: "https://github.com/ulthiel/ReflectionGroups.jl"
+repository-code: "https://github.com/ulthiel/ReflectionGroups.jl"
+license: GPL-3.0-or-later
