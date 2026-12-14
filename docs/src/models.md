@@ -48,10 +48,23 @@ The matrices come from the library `Ulthiel` of
   `model_complex_eq_closure`, `model_four_*_eq_closure(_refl)`, `model_six_eq_closure_refl`,
   `model_eight_eq_closure_refl` and `model_ten_eq_closure_refl`.
 
+!!! note "Transposed matrices"
+    Lean matrices act on column vectors, $v \mapsto g v$, and OSCAR matrices on row vectors,
+    $v \mapsto v g$. The package therefore stores the transpose $g^{\mathsf T}$ of every Lean
+    matrix $g$. This has two consequences.
+
+    * Products are reversed: the Lean product $g_1 g_2$ is $g_2^{\mathsf T} g_1^{\mathsf T}$
+      in the package. The root of a reflection, a column vector $a$ in Lean, is the row
+      vector $a^{\mathsf T}$ in the package.
+    * The generators are unitary, so $g^{\mathsf T} = \bar g^{-1}$. As a set of matrices, the
+      model of a complex reflection group $G$ of Lean is therefore the complex conjugate
+      group $\bar G$. For a symplectic reflection group, $\bar g = S^{-1} g S$ for all
+      $g \in G$, with $S$ the matrix of [`quaternionic_structure_matrix`](@ref), so the model
+      is $S^{-1} G S$. In both cases the model is a group of the same type as $G$.
+
 Not proved, but tested:
 
-* The translation. Lean matrices act on column vectors, OSCAR matrices on row vectors, so
-  the package stores the transpose of every Lean matrix. Real numbers such as $\sqrt 2$,
+* The translation: the transposition described above, and the field. Real numbers such as $\sqrt 2$,
   $\sqrt 5$ or $\tau = (1+\sqrt 5)/2$ are expressed in cyclotomic fields
   $\mathbb Q(\zeta_N)$, $\zeta_N = e^{2\pi i/N}$, with complex conjugation
   $\zeta_N \mapsto \zeta_N^{-1}$.
