@@ -1,7 +1,7 @@
 name = "ReflectionGroups"
 uuid = "22fc95f6-9b40-409e-81fb-353057bc47ba"
 authors = ["Ulrich Thiel"]
-version = "0.1.0"
+version = "0.1.1"
 
 [deps]
 Oscar = "f1435218-dba5-11e9-1e4d-f1a5fab5fc13"
