@@ -4,12 +4,21 @@ using ReflectionGroups, Oscar
 DocMeta.setdocmeta!(ReflectionGroups, :DocTestSetup,
                     :(using ReflectionGroups, Oscar); recursive=true)
 
+# The start page of the manual is the README of the repository.
+write(joinpath(@__DIR__, "src", "index.md"),
+      """
+      ```@meta
+      EditURL = "../../README.md"
+      ```
+
+      """ * read(joinpath(@__DIR__, "..", "README.md"), String))
+
 bib = CitationBibliography(joinpath(@__DIR__, "src", "references.bib"); style=:alpha)
 
 makedocs(;
   sitename="ReflectionGroups.jl",
   modules=[ReflectionGroups],
-  format=Documenter.HTML(; prettyurls=get(ENV, "CI", "false") == "true"),
+  format=Documenter.HTML(; prettyurls=get(ENV, "CI", "false") == "true", edit_link="master"),
   plugins=[bib],
   repo=Remotes.GitHub("ulthiel", "ReflectionGroups.jl"),
   checkdocs=:none,
