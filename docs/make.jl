@@ -28,7 +28,6 @@ makedocs(;
     "Models and sources" => "models.md",
     "Complex reflection groups" => "complex_reflection_groups.md",
     "Symplectic reflection groups" => "symplectic_reflection_groups.md",
-    "Cotangent doubling" => "cotangent_doubling.md",
     "References" => "references.md",
   ],
 )

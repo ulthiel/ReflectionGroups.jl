@@ -1148,9 +1148,6 @@ julia> complex_reflection_group_dual_source(Wdual) === W
 true
 ```
 
-The cotangent action on $V\oplus V^*$ is treated separately under
-[Symplectic reflection groups](@ref srg-manual).
-
 ## API reference
 
 ### Types and realizations

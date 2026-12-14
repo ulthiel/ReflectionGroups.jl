@@ -24,7 +24,7 @@ p. 250): groups with $\mathbb C^{2n}$ irreducible, and groups with
 $\mathbb C^{2n} = \mathfrak h \oplus \mathfrak h^*$ for a complex reflection group
 $W \subset \mathrm{GL}(\mathfrak h)$. The latter arise from the scalar extension of $W$ to
 $\mathbb H^n$, which on $\mathbb C^{2n}$ acts as $W$ on $\mathbb C^n \oplus \mathbb C^n$ with
-the second summand conjugated; see also [Cotangent doubling](@ref srg-manual). All other
+the second summand conjugated. All other
 groups of the list are monomial, of rank two, or one of thirteen groups that are primitive
 over $\mathbb C$.
 
@@ -169,4 +169,17 @@ symplectic_reflection_group
 symplectic_reflection_group_type(::MatGroup)
 symplectic_reflection_group_model
 quaternionic_structure_matrix
+symplectic_form
+is_symplectic_reflection_group
+```
+
+The function `cotangent_doubling` constructs the action of a complex reflection group on
+$V \oplus V^*$ directly from a given matrix group.
+
+```@docs
+cotangent_doubling(::MatGroup{T}) where {T <: QQAlgFieldElem}
+cotangent_doubling_source
+cotangent_doubling_source_type
+cotangent_doubling_source_model
+cotangent_doubling_block_embeddings
 ```
