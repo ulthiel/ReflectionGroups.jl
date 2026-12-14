@@ -9,9 +9,8 @@ end
 
 !!! note "Scope of this page"
     This page documents the cotangent doubling `W ⊂ GL(V ⊕ V*)` of a known complex
-    reflection group. The irreducible symplectic reflection groups that come from
-    quaternionic reflection groups are constructed in
-    [Quaternionic reflection groups](@ref qrg-manual).
+    reflection group. All irreducible symplectic reflection groups, after Cohen, are
+    constructed in [Symplectic reflection groups](@ref qrg-manual).
 
 ## Symplectic spaces and reflections
 

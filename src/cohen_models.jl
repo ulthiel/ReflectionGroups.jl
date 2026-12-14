@@ -1,5 +1,6 @@
 ###########################################################################################
-# Quaternionic reflection groups: Cohen's classification and the `:unitary` models.
+# Symplectic reflection groups: Cohen's classification of the finite quaternionic reflection
+# groups and the `:unitary` models.
 #
 # The types mirror `SymplecticReflectionGroup.QRType` of the Lean formalization
 # (`Ulthiel/SymplecticReflectionGroup/Classification/CohenList.lean`), and the generating
@@ -30,24 +31,27 @@ const _COHEN_PRIMITIVE_NAMES = Dict(
 )
 
 """
+    SymplecticReflectionGroupType
+
     QuaternionicReflectionGroupType
 
-A type of irreducible finite quaternionic reflection group, in the form of the list
+A type of irreducible finite quaternionic reflection group [Coh80], viewed as a symplectic
+reflection group on `ℂ²ⁿ`, in the form of the list
 `SymplecticReflectionGroup.QRType` of the Lean formalization. Construct it with
-[`quaternionic_reflection_group_type`](@ref).
+[`symplectic_reflection_group_type`](@ref). `QuaternionicReflectionGroupType` is an alias.
 """
-struct QuaternionicReflectionGroupType
+struct SymplecticReflectionGroupType
   family::Symbol
   params::Tuple
 end
 
-function Base.:(==)(a::QuaternionicReflectionGroupType, b::QuaternionicReflectionGroupType)
+function Base.:(==)(a::SymplecticReflectionGroupType, b::SymplecticReflectionGroupType)
   return a.family == b.family && a.params == b.params
 end
-Base.hash(a::QuaternionicReflectionGroupType, h::UInt) = hash((a.family, a.params), h)
+Base.hash(a::SymplecticReflectionGroupType, h::UInt) = hash((a.family, a.params), h)
 
-function Base.show(io::IO, T::QuaternionicReflectionGroupType)
-  print(io, "QuaternionicReflectionGroupType(:", T.family)
+function Base.show(io::IO, T::SymplecticReflectionGroupType)
+  print(io, "SymplecticReflectionGroupType(:", T.family)
   for p in T.params
     print(io, ", ", repr(p))
   end
@@ -143,14 +147,14 @@ _st_rank(c::Int) = c <= 22 ? 2 : (c <= 27 ? 3 : (c <= 32 ? 4 : (5, 6, 6, 7, 8)[c
 _st_rank(c::Tuple{Int, Int, Int}) = c[3] - 1
 
 """
-    quaternionic_reflection_group_type(:mono, n, K, H)
-    quaternionic_reflection_group_type(:waldron, m, a, b, r)
-    quaternionic_reflection_group_type(:pairs, i)
-    quaternionic_reflection_group_type(:E, t, d, tw)
-    quaternionic_reflection_group_type(:complex, c)
-    quaternionic_reflection_group_type(:primitive, name)
+    symplectic_reflection_group_type(:mono, n, K, H)
+    symplectic_reflection_group_type(:waldron, m, a, b, r)
+    symplectic_reflection_group_type(:pairs, i)
+    symplectic_reflection_group_type(:E, t, d, tw)
+    symplectic_reflection_group_type(:complex, c)
+    symplectic_reflection_group_type(:primitive, name)
 
-Return the type of irreducible quaternionic reflection group with the given parameters, as in
+Return the type of symplectic reflection group with the given parameters, as in
 the Lean list `SymplecticReflectionGroup.QRType`. An error is raised if the parameters are not
 admissible (`QRType.Valid`).
 
@@ -171,7 +175,7 @@ admissible (`QRType.Valid`).
 - `:primitive, name`: the thirteen groups of [Coh80, Table II] that are primitive over `ℂ`,
   `name ∈ (:O1, :O2, :O3, :P1, :P2, :P3, :Q, :R, :S1, :S2, :S3, :T, :U)`.
 """
-function quaternionic_reflection_group_type(family::Symbol, params...)
+function symplectic_reflection_group_type(family::Symbol, params...)
   if family == :mono
     @req length(params) == 3 "Expected parameters n, K, H"
     n, K, H = params
@@ -198,15 +202,15 @@ function quaternionic_reflection_group_type(family::Symbol, params...)
   else
     throw(ArgumentError("Unknown family $family"))
   end
-  return QuaternionicReflectionGroupType(family, Tuple(params))
+  return SymplecticReflectionGroupType(family, Tuple(params))
 end
 
 """
-    rank(T::QuaternionicReflectionGroupType)
+    rank(T::SymplecticReflectionGroupType)
 
 The quaternionic rank `n`; the groups of type `T` act on `ℍⁿ = ℂ²ⁿ`.
 """
-function rank(T::QuaternionicReflectionGroupType)
+function rank(T::SymplecticReflectionGroupType)
   T.family == :mono && return T.params[1]
   T.family in (:waldron, :pairs, :E) && return 2
   T.family == :complex && return _st_rank(T.params[1])
@@ -214,7 +218,7 @@ function rank(T::QuaternionicReflectionGroupType)
   return kind == :four ? 2 : (kind == :six ? 3 : (kind == :eight ? 4 : 5))
 end
 
-degree(T::QuaternionicReflectionGroupType) = 2*rank(T)
+degree(T::SymplecticReflectionGroupType) = 2*rank(T)
 
 ###########################################################################################
 # Quaternion arithmetic over a cyclotomic field with complex conjugation.
@@ -612,36 +616,41 @@ function _cohen_four_mats(name::Symbol)
 end
 
 """
-    quaternionic_reflection_group(T::QuaternionicReflectionGroupType, model::Symbol=:unitary)
-    quaternionic_reflection_group(family::Symbol, params...; model::Symbol=:unitary)
-    quaternionic_reflection_group(name::Symbol; model::Symbol=:unitary)
+    symplectic_reflection_group(T::SymplecticReflectionGroupType, model::Symbol=:unitary)
+    symplectic_reflection_group(family::Symbol, params...; model::Symbol=:unitary)
+    symplectic_reflection_group(name::Symbol; model::Symbol=:unitary)
 
-Return a model of the quaternionic reflection group type `T` as a matrix group on `ℂ²ⁿ`,
-`n = rank(T)`. The second form constructs the type with
-[`quaternionic_reflection_group_type`](@ref)`(family, params...)`; the third is short for
-`quaternionic_reflection_group(:primitive, name)`, for the thirteen names `:O1`, …, `:U`.
+Return a model of the symplectic reflection group type `T` as a matrix group on `ℂ²ⁿ`,
+`n = rank(T)`, together with its invariant symplectic form (see [`symplectic_form`](@ref)). The second form constructs the type with
+[`symplectic_reflection_group_type`](@ref)`(family, params...)`; the third is short for
+`symplectic_reflection_group(:primitive, name)`, for the thirteen names `:O1`, …, `:U`.
 
 The only model is `:unitary`: the group generated by the transposes of the matrices of the
 Lean theorems `model_*_eq_closure(_refl)`. Its generators are unitary and commute with the
 quaternionic structure `J(x, y) = (-ȳ, x̄)` (see [`quaternionic_structure_matrix`](@ref)).
+Hence they preserve the symplectic form with Gram matrix `S` of
+[`quaternionic_structure_matrix`](@ref), that is, `g * S * transpose(g) == S`.
+
+The names `quaternionic_reflection_group`, `quaternionic_reflection_group_type` and
+`quaternionic_reflection_group_model` are aliases.
 
 # Examples
 ```jldoctest
-julia> G = quaternionic_reflection_group(:S1);
+julia> G = symplectic_reflection_group(:S1);
 
 julia> degree(G), order(G)
 (8, 6912)
 
-julia> quaternionic_reflection_group_type(G)
-QuaternionicReflectionGroupType(:primitive, :S1)
+julia> symplectic_reflection_group_type(G)
+SymplecticReflectionGroupType(:primitive, :S1)
 
-julia> order(quaternionic_reflection_group(:mono, 2, :T, (:D, 2)))
+julia> order(symplectic_reflection_group(:mono, 2, :T, (:D, 2)))
 384
 ```
 """
-function quaternionic_reflection_group(T::QuaternionicReflectionGroupType,
+function symplectic_reflection_group(T::SymplecticReflectionGroupType,
                                        model::Symbol=:unitary)
-  @req model == :unitary "The only model of quaternionic reflection groups is :unitary"
+  @req model == :unitary "The only model of symplectic reflection groups is :unitary"
   p = T.params
   if T.family == :complex
     C, mats = _cohen_complex_mats_transposed(p[1])
@@ -662,48 +671,55 @@ function quaternionic_reflection_group(T::QuaternionicReflectionGroupType,
   end
   mats = unique(mats)
   G = matrix_group(mats)
-  set_attribute!(G, :quaternionic_reflection_group_type, T)
-  set_attribute!(G, :quaternionic_reflection_group_model, model)
+  set_attribute!(G, :symplectic_reflection_group_type, T)
+  set_attribute!(G, :symplectic_reflection_group_model, model)
   set_attribute!(G, :is_symplectic_reflection_group, true)
+  set_attribute!(G, :symplectic_form, alternating_form(quaternionic_structure_matrix(C.K, rank(T))))
   return G
 end
 
-quaternionic_reflection_group(family::Symbol, param, params...; model::Symbol=:unitary) =
-  quaternionic_reflection_group(quaternionic_reflection_group_type(family, param, params...),
+symplectic_reflection_group(family::Symbol, param, params...; model::Symbol=:unitary) =
+  symplectic_reflection_group(symplectic_reflection_group_type(family, param, params...),
                                 model)
 
-function quaternionic_reflection_group(name::Symbol; model::Symbol=:unitary)
+function symplectic_reflection_group(name::Symbol; model::Symbol=:unitary)
   @req haskey(_COHEN_PRIMITIVE_NAMES, name) "Unknown primitive type $name; use (family, params...)"
-  return quaternionic_reflection_group(quaternionic_reflection_group_type(:primitive, name),
+  return symplectic_reflection_group(symplectic_reflection_group_type(:primitive, name),
                                        model)
 end
 
 """
-    quaternionic_reflection_group_type(G::MatGroup)
+    symplectic_reflection_group_type(G::MatGroup)
 
-Return the quaternionic reflection group type of a group constructed by
-[`quaternionic_reflection_group`](@ref), or `nothing`.
+Return the symplectic reflection group type of a group constructed by
+[`symplectic_reflection_group`](@ref), or `nothing`.
 """
-function quaternionic_reflection_group_type(G::MatGroup)
-  return get_attribute(G, :quaternionic_reflection_group_type, nothing)
+function symplectic_reflection_group_type(G::MatGroup)
+  return get_attribute(G, :symplectic_reflection_group_type, nothing)
 end
 
 """
-    quaternionic_reflection_group_model(G::MatGroup)
+    symplectic_reflection_group_model(G::MatGroup)
 
-Return the model of a group constructed by [`quaternionic_reflection_group`](@ref), or
+Return the model of a group constructed by [`symplectic_reflection_group`](@ref), or
 `nothing`.
 """
-function quaternionic_reflection_group_model(G::MatGroup)
-  return get_attribute(G, :quaternionic_reflection_group_model, nothing)
+function symplectic_reflection_group_model(G::MatGroup)
+  return get_attribute(G, :symplectic_reflection_group_model, nothing)
 end
+
+const QuaternionicReflectionGroupType = SymplecticReflectionGroupType
+const quaternionic_reflection_group = symplectic_reflection_group
+const quaternionic_reflection_group_type = symplectic_reflection_group_type
+const quaternionic_reflection_group_model = symplectic_reflection_group_model
 
 """
     quaternionic_structure_matrix(K, n)
 
 The quaternionic structure `J(x, y) = (-ȳ, x̄)` of `ℂ²ⁿ` is `v ↦ conj(v) * S` for row vectors
 `v`, with the matrix `S` returned here. A matrix `g` commutes with `J` if and only if
-`conj(g) * S == S * g`.
+`conj(g) * S == S * g`. If `g` is moreover unitary, then `g * S * transpose(g) == S`: `g`
+preserves the alternating form with Gram matrix `S`.
 """
 function quaternionic_structure_matrix(K::Field, n::Int)
   S = zero_matrix(K, 2*n, 2*n)

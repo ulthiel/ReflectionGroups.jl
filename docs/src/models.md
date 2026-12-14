@@ -23,7 +23,7 @@ properties are proved and which are only computed.
 | `:Magma` | all Shephard–Todd types | Magma [BCP97](@cite) | no | no |
 
 `:unitary` is the default. The label promises only that the generators are unitary for the
-standard Hermitian form and, for the quaternionic groups, that they commute with the
+standard Hermitian form and, for the symplectic reflection groups, that they commute with the
 quaternionic structure. Beyond that the matrices are not specified and may change between
 versions of the package; cite the version you used.
 
@@ -67,7 +67,7 @@ The tests (`test/unitary_models.jl`, `test/cohen_models.jl`) check:
 | orders of $G_m(a,b,r)$ | $2\cdot 4m\cdot 2m/r$ | proved in Lean (`card_dicPairs_group`) |
 | orders of $E(H)$ | $2\lvert H\rvert$, $H = \mu_{2d}K$ [Coh80](@cite), 3.1 and Lemma 3.3 | computed |
 | lines of the root systems $Q, R, S_1, S_2, S_3, T, U$ | [Coh80](@cite), Table II | proved in Lean (`CohenTableTwoLines*.lean`) |
-| orders of the 13 primitive quaternionic groups | [Coh80](@cite), Table III | computed |
+| orders of the 13 primitive symplectic reflection groups | [Coh80](@cite), Table III | computed |
 | all reflection lines of the primitive groups of rank 2 | Table II and [Coh80](@cite), Remark 4.3(ii) | computed |
 
 The orders of $W(R)$, $W(S_3)$, $W(T)$ and $W(U)$ and the lines of $R$ take several minutes;
@@ -103,4 +103,4 @@ $n \le 4$ gets the same roots as for $n \ge 5$. For these types the matrices are
 by the Lean theorem, only by the tests.
 
 Cohen types (Lean `SymplecticReflectionGroup.QRType`): see
-[Quaternionic reflection groups](@ref qrg-manual).
+[Symplectic reflection groups](@ref qrg-manual).
