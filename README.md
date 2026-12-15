@@ -1,6 +1,6 @@
 # ReflectionGroups.jl
 
-[![](https://img.shields.io/badge/docs-stable-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/stable/) [![](https://img.shields.io/badge/docs-dev-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/dev/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25187584-blue.svg)](https://doi.org/10.5281/zenodo.25187584)
+[![](https://img.shields.io/badge/docs-stable-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/stable/) [![](https://img.shields.io/badge/docs-dev-blue.svg)](https://ulthiel.github.io/ReflectionGroups.jl/dev/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25187583-blue.svg)](https://doi.org/10.5281/zenodo.25187583)
 
 ReflectionGroups.jl is a [Julia](https://julialang.org/) package for finite reflection
 groups, built on the computer algebra system [OSCAR](https://www.oscar-system.org/).
@@ -107,9 +107,9 @@ julia --project=docs --startup-file=no docs/make.jl
 
 ## Citing
 
-Please cite the package by its DOI
-[10.5281/zenodo.25187584](https://doi.org/10.5281/zenodo.25187584), together with the
-version you used:
+Please cite the version you used. The DOI
+[10.5281/zenodo.25187583](https://doi.org/10.5281/zenodo.25187583) stands for all
+versions; each version has its own DOI on Zenodo. For version 0.1.1:
 
 ```bibtex
 @software{thiel2026reflectiongroups,

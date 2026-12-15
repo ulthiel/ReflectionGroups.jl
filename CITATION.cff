@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Thiel
     given-names: Ulrich
-version: 0.1.1
-doi: 10.5281/zenodo.25187584
+version: 0.1.2
+doi: 10.5281/zenodo.25187583
 url: "https://github.com/ulthiel/ReflectionGroups.jl"
 repository-code: "https://github.com/ulthiel/ReflectionGroups.jl"
 license: GPL-3.0-or-later
