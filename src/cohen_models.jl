@@ -168,8 +168,8 @@ admissible (`QRType.Valid`).
 - `:waldron, m, a, b, r`: Waldron's group `G_m(a, b, r)` of rank two (Lean `dic m a b r`).
 - `:pairs, i`, `0 ≤ i ≤ 5`: the six sporadic groups `G(A)` of rank two.
 - `:E, t, d, tw`: Cohen's group `E(H)` of rank two (Lean `groupE t d tw`), with
-  `H = μ_m K` for `K = T, O, I` (`t = 3, 4, 5`) and `m = 2d` [Coh80, Lemma 3.3];
-  `tw = true` gives `H = (μ_{2m} | μ_m; O | T)`. The parameter `d` is not the rank.
+  `H = μ_{2d} K` for `K = T, O, I` (`t = 3, 4, 5`) [Coh80, Lemma 3.3];
+  `tw = true` gives `H = (μ_{4d} | μ_{2d}; O | T)`. The parameter `d` is not the rank.
 - `:complex, c`: the scalar extension of the primitive complex reflection group of
   Shephard--Todd type `c` (`4 ≤ c ≤ 37`, or `(1, 1, m)` with `m ≥ 5`).
 - `:primitive, name`: the thirteen groups of [Coh80, Table II] that are primitive over `ℂ`,

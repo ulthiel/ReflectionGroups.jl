@@ -117,9 +117,9 @@ For $G_m(a,b,r)$ the parameter $r$ is the exponent of the generator $e^{\pi i r/
 Waldron's notation [waldron2025elementary](@cite) the last index is the order of $H$. The
 admissible parameters are Lean's `DicCanon m a b r` without $a = b = 1$.
 
-For $E(H)$, $t \in \{3, 4, 5\}$ selects $K = T, O, I$, and $H = \mu_m K$ with $m = 2d$ in
+For $E(H)$, $t \in \{3, 4, 5\}$ selects $K = T, O, I$, and $H = \mu_{2d} K$ in
 Cohen's notation [Coh80](@cite), Lemma 3.3; `tw = true` gives the twisted group
-$H = (\mu_{2m} \mid \mu_m; O \mid T)$. The parameter $d$ is not the rank: every $E(H)$ has
+$H = (\mu_{4d} \mid \mu_{2d}; O \mid T)$. The parameter $d$ is not the rank: every $E(H)$ has
 rank 2. The admissible parameters are those of Lemma 3.3 without the three imprimitive cases
 $d = 1$ and $d = 2$ untwisted. Lean calls this parameter `n`.
 
